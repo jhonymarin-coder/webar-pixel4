@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Naves Arcade AR con Marcador Personalizado</title>
+    <script src="https://aframe.io/releases/1.2.0/aframe.min.js"></script>
+    <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            font-family: 'Arial', sans-serif;
+        }
+        .arjs-loader {
+            height: 100%;
+            width: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 1.25em;
+        }
+        .hint {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            color: white;
+            background-color: rgba(0, 0, 0, 0.6);
+            padding: 10px;
+            z-index: 100;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="arjs-loader">
+        <div>Cargando, por favor espera...</div>
+    </div>
+    
+    <a-scene
+        vr-mode-ui="enabled: false"
+        arjs="sourceType: webcam; debugUIEnabled: false; detectionMode: mono; matrixCodeType: 3x3;"
+        renderer="logarithmicDepthBuffer: true; precision: medium;">
+
+        <!-- Marcador personalizado - REEMPLAZA CON TU URL -->
+        <a-marker id="custom-marker" type="pattern" url="https://ibb.co/b5qh3ysF" smooth="true" smoothCount="5" smoothTolerance="0.01">
+            
+            <!-- Nave 1 - Caza Estelar -->
+            <a-entity position="0 0.5 0" scale="0.5 0.5 0.5">
+                <a-image src="https://cdn.pixabay.com/photo/2016/08/11/21/41/spaceship-1587340_960_720.png" width="1" height="0.5"></a-image>
+                <a-animation attribute="rotation" dur="5000" to="0 360 0" repeat="indefinite" easing="linear"></a-animation>
+                <a-animation attribute="position" from="0 0.4 0" to="0 0.6 0" dur="2000" direction="alternate" repeat="indefinite" easing="easeInOutSine"></a-animation>
+            </a-entity>
+            
+            <!-- Nave 2 - Interceptor -->
+            <a-entity position="-0.8 0.5 0" scale="0.5 0.5 0.5">
+                <a-image src="https://cdn.pixabay.com/photo/2016/08/11/21/41/spaceship-1587341_960_720.png" width="0.8" height="0.4"></a-image>
+                <a-animation attribute="rotation" dur="4000" to="0 -360 0" repeat="indefinite" easing="linear"></a-animation>
+                <a-animation attribute="position" from="-0.8 0.4 0" to="-0.8 0.6 0" dur="1800" direction="alternate" repeat="indefinite" easing="easeInOutSine"></a-animation>
+            </a-entity>
+
+            <!-- Nave 3 - Caza Pesado -->
+            <a-entity position="0.8 0.5 0" scale="0.5 0.5 0.5">
+                <a-image src="https://cdn.pixabay.com/photo/2016/08/11/21/42/spaceship-1587343_960_720.png" width="0.9" height="0.45"></a-image>
+                <a-animation attribute="rotation" dur="4500" to="360 0 0" repeat="indefinite" easing="linear"></a-animation>
+                <a-animation attribute="position" from="0.8 0.4 0" to="0.8 0.6 0" dur="2200" direction="alternate" repeat="indefinite" easing="easeInOutSine"></a-animation>
+            </a-entity>
+        </a-marker>
+
+        <a-entity camera></a-entity>
+    </a-scene>
+
+    <div class="hint">Enfoca la cámara hacia tu marcador personalizado</div>
+
+    <script>
+        // Ocultar el loader cuando la escena esté cargada
+        document.querySelector('a-scene').addEventListener('loaded', function() {
+            document.querySelector('.arjs-loader').style.display = 'none';
+        });
+
+        // Precargar imágenes para mejor rendimiento
+        window.onload = function() {
+            var imageUrls = [
+                'https://cdn.pixabay.com/photo/2016/08/11/21/41/spaceship-1587340_960_720.png',
+                'https://cdn.pixabay.com/photo/2016/08/11/21/41/spaceship-1587341_960_720.png',
+                'https://cdn.pixabay.com/photo/2016/08/11/21/42/spaceship-1587343_960_720.png'
+            ];
+            
+            imageUrls.forEach(function(url) {
+                var img = new Image();
+                img.src = url;
+            });
+        };
+    </script>
+</body>
+</html>
